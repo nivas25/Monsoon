@@ -1,0 +1,277 @@
+{
+  "n_windows": 719,
+  "channels": [
+    "t2m",
+    "tp",
+    "u10",
+    "v10",
+    "msl",
+    "tcwv"
+  ],
+  "leads": {
+    "1": {
+      "channels": [
+        {
+          "channel": "t2m",
+          "persist_rmse": 1.0262625618781964,
+          "persist_mae": 0.6678840074981973,
+          "persist_nrmse": 0.07622478427057489,
+          "clim_rmse": 1.768073304345607,
+          "clim_mae": 1.1791144582073407,
+          "clim_nrmse": 0.13132215010519102,
+          "best_rmse": 1.0262625618781964,
+          "best_source": "persistence"
+        },
+        {
+          "channel": "tp",
+          "persist_rmse": 6.328712799864244,
+          "persist_mae": 2.584553968955787,
+          "persist_nrmse": 0.8378691859838134,
+          "clim_rmse": 6.785659462722705,
+          "clim_mae": 3.2159949090483755,
+          "clim_nrmse": 0.8983651415682495,
+          "best_rmse": 6.328712799864244,
+          "best_source": "persistence"
+        },
+        {
+          "channel": "u10",
+          "persist_rmse": 1.091016860047272,
+          "persist_mae": 0.7459884337846313,
+          "persist_nrmse": 0.3763449998432228,
+          "clim_rmse": 1.6683550632144368,
+          "clim_mae": 1.1267189741527117,
+          "clim_nrmse": 0.5754971430750138,
+          "best_rmse": 1.091016860047272,
+          "best_source": "persistence"
+        },
+        {
+          "channel": "v10",
+          "persist_rmse": 1.1107500031812183,
+          "persist_mae": 0.7527375586627468,
+          "persist_nrmse": 0.4576728120678329,
+          "clim_rmse": 1.4627845989009425,
+          "clim_mae": 0.9919301403384527,
+          "clim_nrmse": 0.602724950628955,
+          "best_rmse": 1.1107500031812183,
+          "best_source": "persistence"
+        },
+        {
+          "channel": "msl",
+          "persist_rmse": 198.21542104208808,
+          "persist_mae": 126.47764432664991,
+          "persist_nrmse": 0.32020851251970106,
+          "clim_rmse": 282.49150923002134,
+          "clim_mae": 200.13352145682612,
+          "clim_nrmse": 0.45635291893249574,
+          "best_rmse": 198.21542104208808,
+          "best_source": "persistence"
+        },
+        {
+          "channel": "tcwv",
+          "persist_rmse": 3.748061098208948,
+          "persist_mae": 2.5521339534363348,
+          "persist_nrmse": 0.18288246184583337,
+          "clim_rmse": 6.47023021063552,
+          "clim_mae": 4.6063154719210475,
+          "clim_nrmse": 0.31570766821164087,
+          "best_rmse": 3.748061098208948,
+          "best_source": "persistence"
+        }
+      ],
+      "rain": {
+        "csi10_persist": 0.4294225515512144,
+        "pod10_persist": 0.6011483774976687,
+        "f110_persist": 0.6008336038706029,
+        "far10_persist": 0.39948084028511915,
+        "csi25_persist": 0.26008486224825195,
+        "pod25_persist": 0.4129619964890639,
+        "f125_persist": 0.4128053118330567,
+        "far25_persist": 0.5873512539705116,
+        "csi10_clim": 0.2671178914195674,
+        "pod10_clim": 0.3907731640105198,
+        "f110_clim": 0.42161489981064354,
+        "far10_clim": 0.5422578428003338,
+        "csi25_clim": 0.013254580969212166,
+        "pod25_clim": 0.013521848460407078,
+        "f125_clim": 0.0261623904163033,
+        "far25_clim": 0.5985915492957746
+      }
+    },
+    "4": {
+      "channels": [
+        {
+          "channel": "t2m",
+          "persist_rmse": 1.9178338069681073,
+          "persist_mae": 1.2779952953170035,
+          "persist_nrmse": 0.14244548484300035,
+          "clim_rmse": 1.7682868080926395,
+          "clim_mae": 1.178915340027635,
+          "clim_nrmse": 0.13133800791552439,
+          "best_rmse": 1.7682868080926395,
+          "best_source": "climatology"
+        },
+        {
+          "channel": "tp",
+          "persist_rmse": 9.257155041552165,
+          "persist_mae": 4.074083107922744,
+          "persist_nrmse": 1.2255706973079339,
+          "clim_rmse": 6.782330587831132,
+          "clim_mae": 3.2131533850930247,
+          "clim_nrmse": 0.8979244260888388,
+          "best_rmse": 6.782330587831132,
+          "best_source": "climatology"
+        },
+        {
+          "channel": "u10",
+          "persist_rmse": 2.017449322116093,
+          "persist_mae": 1.3805726493546946,
+          "persist_nrmse": 0.6959168025896442,
+          "clim_rmse": 1.6696360247618849,
+          "clim_mae": 1.127893502475731,
+          "clim_nrmse": 0.5759390092743616,
+          "best_rmse": 1.6696360247618849,
+          "best_source": "climatology"
+        },
+        {
+          "channel": "v10",
+          "persist_rmse": 1.9452873617262934,
+          "persist_mae": 1.3150063645602146,
+          "persist_nrmse": 0.8015351200282963,
+          "clim_rmse": 1.4619767456714154,
+          "clim_mae": 0.9913911449276701,
+          "clim_nrmse": 0.6023920832346387,
+          "best_rmse": 1.4619767456714154,
+          "best_source": "climatology"
+        },
+        {
+          "channel": "msl",
+          "persist_rmse": 341.33314537200937,
+          "persist_mae": 232.65916953963648,
+          "persist_nrmse": 0.5514090587837475,
+          "clim_rmse": 282.34851910986964,
+          "clim_mae": 200.08208762714372,
+          "clim_nrmse": 0.45612192452530953,
+          "best_rmse": 282.34851910986964,
+          "best_source": "climatology"
+        },
+        {
+          "channel": "tcwv",
+          "persist_rmse": 7.505159892915925,
+          "persist_mae": 5.186756766791936,
+          "persist_nrmse": 0.36620590801440495,
+          "clim_rmse": 6.477926288061111,
+          "clim_mae": 4.610156885308383,
+          "clim_nrmse": 0.31608318972777116,
+          "best_rmse": 6.477926288061111,
+          "best_source": "climatology"
+        }
+      ],
+      "rain": {
+        "csi10_persist": 0.2178019425406185,
+        "pod10_persist": 0.3581585216122905,
+        "f110_persist": 0.3576968223358766,
+        "far10_persist": 0.6427636881273616,
+        "csi25_persist": 0.05909102328970178,
+        "pod25_persist": 0.11167030671351248,
+        "f125_persist": 0.11158818645475033,
+        "far25_persist": 0.8884938131133552,
+        "csi10_clim": 0.26735725294813434,
+        "pod10_clim": 0.39137187411457297,
+        "f110_clim": 0.4219130041291928,
+        "far10_clim": 0.5423757929739745,
+        "csi25_clim": 0.013263833946106949,
+        "pod25_clim": 0.013531478492071028,
+        "f125_clim": 0.026180415212199156,
+        "far25_clim": 0.5985915492957746
+      }
+    },
+    "8": {
+      "channels": [
+        {
+          "channel": "t2m",
+          "persist_rmse": 2.248858693935548,
+          "persist_mae": 1.4931734283956226,
+          "persist_nrmse": 0.16703207850291732,
+          "clim_rmse": 1.7669774203976005,
+          "clim_mae": 1.178087200276516,
+          "clim_nrmse": 0.13124075425131762,
+          "best_rmse": 1.7669774203976005,
+          "best_source": "climatology"
+        },
+        {
+          "channel": "tp",
+          "persist_rmse": 9.37228598482267,
+          "persist_mae": 4.195343079452413,
+          "persist_nrmse": 1.2408130811496647,
+          "clim_rmse": 6.783205355996427,
+          "clim_mae": 3.21438555086885,
+          "clim_nrmse": 0.8980402381526437,
+          "best_rmse": 6.783205355996427,
+          "best_source": "climatology"
+        },
+        {
+          "channel": "u10",
+          "persist_rmse": 2.226867292931525,
+          "persist_mae": 1.5099088006944268,
+          "persist_nrmse": 0.768155288611104,
+          "clim_rmse": 1.669757194899168,
+          "clim_mae": 1.1279979280792223,
+          "clim_nrmse": 0.57598080677261,
+          "best_rmse": 1.669757194899168,
+          "best_source": "climatology"
+        },
+        {
+          "channel": "v10",
+          "persist_rmse": 1.989899848065333,
+          "persist_mae": 1.3500338560878722,
+          "persist_nrmse": 0.81991722402798,
+          "clim_rmse": 1.4610642651177597,
+          "clim_mae": 0.9903768616231969,
+          "clim_nrmse": 0.6020161052560181,
+          "best_rmse": 1.4610642651177597,
+          "best_source": "climatology"
+        },
+        {
+          "channel": "msl",
+          "persist_rmse": 378.6300755953431,
+          "persist_mae": 262.2315140091122,
+          "persist_nrmse": 0.611660650136112,
+          "clim_rmse": 282.07161102255145,
+          "clim_mae": 200.34974337796194,
+          "clim_nrmse": 0.45567459138503885,
+          "best_rmse": 282.07161102255145,
+          "best_source": "climatology"
+        },
+        {
+          "channel": "tcwv",
+          "persist_rmse": 8.343186649959991,
+          "persist_mae": 5.81589518482389,
+          "persist_nrmse": 0.40709648914557595,
+          "clim_rmse": 6.485867946681334,
+          "clim_mae": 4.614187836615341,
+          "clim_nrmse": 0.3164706941044473,
+          "best_rmse": 6.485867946681334,
+          "best_source": "climatology"
+        }
+      ],
+      "rain": {
+        "csi10_persist": 0.2034242472016396,
+        "pod10_persist": 0.33851029445715364,
+        "f110_persist": 0.3380756996955453,
+        "far10_persist": 0.6623577805922188,
+        "csi25_persist": 0.06222278225806452,
+        "pod25_persist": 0.1172587386018237,
+        "f125_persist": 0.11715580440817101,
+        "far25_persist": 0.8829469492248613,
+        "csi10_clim": 0.2673457537938796,
+        "pod10_clim": 0.39136776712070015,
+        "f110_clim": 0.421898685490622,
+        "far10_clim": 0.5424038673897573,
+        "csi25_clim": 0.013267538755178995,
+        "pod25_clim": 0.013535334346504559,
+        "f125_clim": 0.026187632086740787,
+        "far25_clim": 0.5985915492957746
+      }
+    }
+  }
+}
