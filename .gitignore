@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Secrets and OS files
+.env
+.env.*
+!.env.local.example
+.DS_Store
+Thumbs.db
+
+# The training archive stays on the local disk. Inference does not read it.
+data/*.nc
+data/*.npz
+data/*.chunks/
+*.nc
+
+# Cached rollouts and per-epoch streaming logs stay local.
+logs/*.npy
+logs/*.npz
+logs/*.jsonl
+logs/*.log
+
+# Dashboard dependencies, build output, and transient test runs
+dashboard/node_modules/
+dashboard/dist/
+dashboard/e2e/test-results/
+node_modules/
+dist/
+
+# Local scratch
+tmp/
+/tmp/
