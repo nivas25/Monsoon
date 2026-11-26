@@ -1,0 +1,232 @@
+{
+  "generatedAt": "2026-11-26T17:17:28.883Z",
+  "protectedRoots": [
+    "README.md",
+    "serve.py",
+    "pyproject.toml",
+    "Track2.md",
+    "model",
+    "training",
+    "inference",
+    "weights",
+    "data",
+    "monsoon_r1"
+  ],
+  "files": {
+    "README.md": {
+      "size": 1949,
+      "mtimeMs": 1795709949844,
+      "sha256": "604B27FF607FC05D9B0C1FDA3D5026EE7B9AFC294B741577EA26E9F4D8A67F04"
+    },
+    "serve.py": {
+      "size": 3156,
+      "mtimeMs": 1795709546718,
+      "sha256": "649873892A116C24839A3B80EAB469973E31EDECFA1F1F0C4CFC3956850BBC5A"
+    },
+    "pyproject.toml": {
+      "size": 644,
+      "mtimeMs": 1795694935781,
+      "sha256": "72DD96484AEA82FE683575890DDB13FDE7AD5CC14EEF56D07388B2BDF9F28E38"
+    },
+    "Track2.md": {
+      "size": 6815,
+      "mtimeMs": 1795693552488,
+      "sha256": "DD932541F980B5F6DF97E879C3B58EEC432AF6E80E4BEFFBBA6D3A8663A7735B"
+    },
+    "model/__init__.py": {
+      "size": 132,
+      "mtimeMs": 1795707585195,
+      "sha256": "FEF85C9CC04D5A1C80BE4764AD71A93E5960A179ECCF414669A314A71C34FFC2"
+    },
+    "model/climatology.py": {
+      "size": 3708,
+      "mtimeMs": 1795708245310,
+      "sha256": "44BFE38634DCCF56E1980D8B98BC93F853D59F9F8C8DA332C13A95EB5D02147B"
+    },
+    "model/direct_regime_net.py": {
+      "size": 11071,
+      "mtimeMs": 1795711300176,
+      "sha256": "200936CC3466C1B246CBDCF7C4C1A8F9C8AFD38AFD39BC338AE5CD2F2DB73A17"
+    },
+    "model/film_unet.py": {
+      "size": 13228,
+      "mtimeMs": 1795708755057,
+      "sha256": "E88F2E659149E317184A6CDBBD9D968A7BE0CCAA34A7A889F4068CB02FC1C01B"
+    },
+    "model/film_unet_v2.py": {
+      "size": 4698,
+      "mtimeMs": 1795712985846,
+      "sha256": "DDF09EB0DD689022E16181D2D126FE7EA67038B488B59F076307775DE6815F7D"
+    },
+    "model/fusion.py": {
+      "size": 2483,
+      "mtimeMs": 1795711300161,
+      "sha256": "B722AA3F490FFCCCBF0218A462550F35E0A800C77D604713F7152E5CE80D9626"
+    },
+    "model/grid.py": {
+      "size": 796,
+      "mtimeMs": 1795707499037,
+      "sha256": "66321559D1CE17D4C54BF9418F4DCF54389DA18BF0A6C122F4AC2D0001291F01"
+    },
+    "model/losses.py": {
+      "size": 4863,
+      "mtimeMs": 1795712985847,
+      "sha256": "00FF1ACE95E872B4840B7A1F93A5FA06464A757D9D2739B93306248B51F46C7E"
+    },
+    "model/physics_features.py": {
+      "size": 2844,
+      "mtimeMs": 1795707557983,
+      "sha256": "1B72C20AF291B8E3DA1A324237919559CBD6E00A59A4BE57197CFB529715A1C7"
+    },
+    "training/__init__.py": {
+      "size": 64,
+      "mtimeMs": 1795697364742,
+      "sha256": "0863F9FA31A00DA78E31426CF5AA159D59A9BE3C76C96D548EBEFBAE5C6E50FB"
+    },
+    "training/baselines.py": {
+      "size": 4257,
+      "mtimeMs": 1795698148924,
+      "sha256": "FB96E165496CF520DF66DCE745F36AC67A050713F820FFE8C10F5AB24957480A"
+    },
+    "training/dataset.py": {
+      "size": 4319,
+      "mtimeMs": 1795707622537,
+      "sha256": "FD2D47332351112BE6D7CB36D366905AD396B6D8D29345E10A2A6B6CF281BE31"
+    },
+    "training/eval_fusion.py": {
+      "size": 10001,
+      "mtimeMs": 1795712479020,
+      "sha256": "93D6100F86FEF5F83F1F3510C25EC45D5F2DB7345E7C2DBF6EC852DCE405B5EE"
+    },
+    "training/eval_gate2.py": {
+      "size": 5416,
+      "mtimeMs": 1795713389755,
+      "sha256": "9B8D7D356215DADC6C5CEA9DDD521F9ECE7909109B0572D7FD53E5B5E7C9E102"
+    },
+    "training/evaluate.py": {
+      "size": 8158,
+      "mtimeMs": 1795708897127,
+      "sha256": "6ECAA147DA24E4D17E121CAA386E8A0658549AE694323F4B46FCC6277C9D8AC5"
+    },
+    "training/metrics.py": {
+      "size": 5049,
+      "mtimeMs": 1795708263961,
+      "sha256": "E5FDB34E1F46B76A0BF806E5D0143909000EAF00E37384803E610FF1FA5053CD"
+    },
+    "training/modal_train.py": {
+      "size": 1620,
+      "mtimeMs": 1795708419165,
+      "sha256": "E4AB608ADF3162B7315B7E6A258383665B3CDED3252CC9CB7AAC238338617B7B"
+    },
+    "training/modal_train_direct.py": {
+      "size": 1223,
+      "mtimeMs": 1795711330848,
+      "sha256": "D0DC7CE0714BDD3AE32F38A6365263278C10BDB26A5695F7B8CA901B9E8C003D"
+    },
+    "training/modal_train_v2.py": {
+      "size": 1190,
+      "mtimeMs": 1795713046645,
+      "sha256": "2C0F85F26446C43BD6F753EC79B1D5F5ECB8E3D68DEA9EEAB08B887EF7F2CBAC"
+    },
+    "training/train.py": {
+      "size": 9998,
+      "mtimeMs": 1795708548186,
+      "sha256": "D3C3C2B84D4EAE9DBFC7CAEA61E865487E33117F9B801AF56B8AAB8EC57C609C"
+    },
+    "training/train_direct.py": {
+      "size": 7389,
+      "mtimeMs": 1795711349382,
+      "sha256": "E044F412491CD39DDD7AD3F1395A5F23291D59D6092516D756DE5EEE1BD8844F"
+    },
+    "training/train_v2.py": {
+      "size": 7814,
+      "mtimeMs": 1795713046636,
+      "sha256": "AE877830F994B6C5C083187191AA31E0BEAB0A5CC2C3B0DF399C0EDFBB4EC72B"
+    },
+    "inference/__init__.py": {
+      "size": 89,
+      "mtimeMs": 1795698545620,
+      "sha256": "244A2F13AE5E6A600EBA58507E05E9A3D645D4598761FA6092A6FB92E43F16DE"
+    },
+    "inference/benchmark_cpu.py": {
+      "size": 2718,
+      "mtimeMs": 1795698808939,
+      "sha256": "289E60B7E4EF588B22682D306A000812A20DE936BEBCF214AF4E7B8D4BB04B84"
+    },
+    "inference/predictor.py": {
+      "size": 1588,
+      "mtimeMs": 1795709546667,
+      "sha256": "8CF205371C9D392F6D16ACD8AA2B44D5338E97261166373F5501B229FB48C1FD"
+    },
+    "weights/direct_regime_fold0.pt": {
+      "size": 15449638,
+      "mtimeMs": 1795711775165,
+      "sha256": "8390EA10F9D4BE2AC98FD4315903D1B8BC7E0F105DFEDEF511CAFE02800FA524"
+    },
+    "weights/fusion_beta_fold0.json": {
+      "size": 1552,
+      "mtimeMs": 1795712724449,
+      "sha256": "6E81089ADF350528A7AF4D41E5422C5B2696D36A318DE892CE6E3B3FBC7DA09C"
+    },
+    "weights/india_film_unet_seed42.pt": {
+      "size": 4416340,
+      "mtimeMs": 1795709487473,
+      "sha256": "01B293547E8150A3EC41DD3944AD248F7CBC79CF3E779FA6D274A88C23142505"
+    },
+    "data/india_climate_train.nc": {
+      "size": 122831709,
+      "mtimeMs": 1795695724224,
+      "sha256": "F37BDBD0BD44E6FE951ADF36C9A08620075F9D17DE391B04C97D61F06797903B"
+    },
+    "data/stats.json": {
+      "size": 355,
+      "mtimeMs": 1795695693095,
+      "sha256": "F00103A38A93DCBAEA4E4BD31DA3DB6862812CD2807BD2224C51264054E014A7"
+    },
+    "monsoon_r1/__init__.py": {
+      "size": 0,
+      "mtimeMs": 1795694935769,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "monsoon_r1/build_dataset.py": {
+      "size": 11625,
+      "mtimeMs": 1795694935771,
+      "sha256": "20CE26E348CC4999CAE8A4ABCB69376F4F8E3D8E7CCBB0D177B69D3F97B482FE"
+    },
+    "monsoon_r1/client.py": {
+      "size": 5469,
+      "mtimeMs": 1795694935772,
+      "sha256": "994875BEBCF3DACD809B91DF3594C8341CA27F740A5472B5CA492E1467A77E27"
+    },
+    "monsoon_r1/contract.py": {
+      "size": 2995,
+      "mtimeMs": 1795694935772,
+      "sha256": "2D768745AC3A645B294078498F2618306013729BEAADA68075D0DA762D74108C"
+    },
+    "monsoon_r1/repo_scan.py": {
+      "size": 8526,
+      "mtimeMs": 1795694935773,
+      "sha256": "081FC99264F9814F6CAAFBE26B815E6DCF4B9BB11A957D04F0AC0BEE72107976"
+    },
+    "monsoon_r1/schema_validator.py": {
+      "size": 2000,
+      "mtimeMs": 1795694935775,
+      "sha256": "67A597B7301A80845B3B37F69B1E2810DBE05FC5965322F7874138FAE1ACE10E"
+    },
+    "monsoon_r1/scoring.py": {
+      "size": 10039,
+      "mtimeMs": 1795694935778,
+      "sha256": "C7EA49FF9B0D294AC43DD8722356F39A205CC93707DF9320F2BF2248F2762B74"
+    },
+    "monsoon_r1/stats.py": {
+      "size": 1914,
+      "mtimeMs": 1795694935780,
+      "sha256": "5AD8C699BF42D42458D9C68CBE00AFC086843A71AB9453D69ED909735570B218"
+    },
+    "monsoon_r1/template/serve.py": {
+      "size": 2389,
+      "mtimeMs": 1795694935780,
+      "sha256": "25CB72AE7CC9A4F8224AE0BB9C15C6737EC90CA52B56607FFBFCD18F4DFC00BE"
+    }
+  }
+}
