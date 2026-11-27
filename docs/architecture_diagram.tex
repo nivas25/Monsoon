@@ -1,0 +1,187 @@
+\documentclass[tikz,border=20pt]{standalone}
+
+\usepackage{fontspec}
+\setmainfont{Rethink Sans}[
+  Path = C:/Users/reddy/AppData/Local/Microsoft/Windows/Fonts/,
+  Extension = .ttf,
+  UprightFont = RethinkSans-Regular,
+  BoldFont = RethinkSans-Bold,
+  ItalicFont = RethinkSans-Italic
+]
+\setsansfont{Rethink Sans}[
+  Path = C:/Users/reddy/AppData/Local/Microsoft/Windows/Fonts/,
+  Extension = .ttf,
+  UprightFont = RethinkSans-Regular,
+  BoldFont = RethinkSans-Bold,
+  ItalicFont = RethinkSans-Italic
+]
+
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc}
+
+% Academic Muted Palette
+\definecolor{slatefill}{HTML}{F1F5F9}
+\definecolor{slateedge}{HTML}{475569}
+\definecolor{amberfill}{HTML}{FEF3C7}
+\definecolor{amberedge}{HTML}{D97706}
+\definecolor{tealfill}{HTML}{E0F2FE}
+\definecolor{tealedge}{HTML}{0284C7}
+\definecolor{indigofill}{HTML}{EDE9FE}
+\definecolor{indigoedge}{HTML}{7C3AED}
+\definecolor{emeraldfill}{HTML}{DCFCE7}
+\definecolor{emeraldedge}{HTML}{16A34A}
+\definecolor{inkdark}{HTML}{0F172A}
+\definecolor{inkmuted}{HTML}{475569}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  slatebox/.style={
+    rectangle, rounded corners=5pt, draw=slateedge, fill=slatefill,
+    line width=0.95pt, align=center, text=inkdark, inner sep=7pt
+  },
+  amberbox/.style={
+    rectangle, rounded corners=5pt, draw=amberedge, fill=amberfill,
+    line width=0.95pt, align=center, text=inkdark, inner sep=7pt
+  },
+  tealbox/.style={
+    rectangle, rounded corners=5pt, draw=tealedge, fill=tealfill,
+    line width=0.95pt, align=center, text=inkdark, inner sep=6pt
+  },
+  indigobox/.style={
+    rectangle, rounded corners=5pt, draw=indigoedge, fill=indigofill,
+    line width=0.95pt, align=center, text=inkdark, inner sep=6pt
+  },
+  emeraldbox/.style={
+    rectangle, rounded corners=5pt, draw=emeraldedge, fill=emeraldfill,
+    line width=0.95pt, align=center, text=inkdark, inner sep=7pt
+  },
+  unetTall/.style={rectangle, rounded corners=3pt, line width=0.95pt, minimum width=28pt, minimum height=60pt, align=center, font=\sffamily\scriptsize\bfseries},
+  unetMed/.style={rectangle, rounded corners=3pt, line width=0.95pt, minimum width=28pt, minimum height=42pt, align=center, font=\sffamily\scriptsize\bfseries},
+  unetBot/.style={rectangle, rounded corners=3pt, line width=0.95pt, minimum width=40pt, minimum height=28pt, align=center, font=\sffamily\scriptsize\bfseries},
+  flow/.style={->, line width=1pt, color=inkdark},
+  skip/.style={->, dashed, line width=0.85pt, color=inkmuted},
+  tlabel/.style={font=\sffamily\scriptsize, text=inkmuted, fill=white, inner sep=2pt},
+  grp/.style={rectangle, rounded corners=8pt, line width=1.05pt, inner sep=14pt}
+]
+
+% =========================================================================
+% COLUMN 1: INPUTS, SHOCK INJECTION & PHYSICS CONDITIONING
+% =========================================================================
+\node[slatebox, minimum width=108pt] (init)   at (-1.2,  3.2) {\textbf{init\_states}\\\scriptsize $[3, 6, 32, 36]$};
+\node[slatebox, minimum width=108pt] (pert)   at (-1.2,  1.2) {\textbf{perturbation}\\\scriptsize $[6, 32, 36]\;|\;\text{null}$};
+\node[slatebox, minimum width=112pt] (inject) at (-1.2, -0.9) {\textbf{Uniform 3-Lag Injection}\\\scriptsize $X + P$ (Null $= 0.0$)};
+\node[slatebox, minimum width=108pt] (doy)    at (-1.2, -3.1) {\textbf{doy\_sincos}\\\scriptsize $[2]$};
+
+\draw[flow] (init.west) -- ++(-0.5, 0) |- (inject.west);
+\draw[flow] (pert.south) -- (inject.north);
+
+\node[amberbox, minimum width=126pt] (clim) at (4.6,  1.9) {\textbf{6-Harmonic Clim } $C(\theta)$\\\scriptsize $[13, 6, 32, 36]$ + $\sigma_{\text{anom}}$};
+\node[amberbox, minimum width=126pt] (phys) at (4.6, -0.9) {\textbf{Monsoon Flux Core}\\\scriptsize V1: 4 ch $\to$ 45 ch\\[-1pt]\scriptsize V3: 8 ch $\to$ 49 ch};
+
+\draw[flow] (inject.east) -- (phys.west);
+\draw[flow] (inject.east) -- ++(0.6, 0) |- (clim.west);
+\draw[flow] (doy.east) -| (clim.south) node[pos=0.25, below, tlabel] {$\theta$};
+
+% =========================================================================
+% COLUMN 2 (TOP): AUTOREGRESSIVE PATH (0.5 V1-AR + 0.5 V3-AR)
+% =========================================================================
+\node[unetTall, draw=tealedge, fill=tealfill] (ar_e1) at (10.5, 3.2) {32$\times$36\\64};
+\node[unetMed,  draw=tealedge, fill=tealfill] (ar_e2) at (12.1, 3.2) {16$\times$18\\96};
+\node[unetBot,  draw=tealedge, fill=tealfill] (ar_b)  at (13.9, 3.2) {8$\times$9\\128};
+\node[unetMed,  draw=tealedge, fill=tealfill] (ar_d2) at (15.7, 3.2) {16$\times$18\\96};
+\node[unetTall, draw=tealedge, fill=tealfill] (ar_d1) at (17.3, 3.2) {32$\times$36\\64};
+
+\node[tealbox, font=\sffamily\scriptsize] (ar_bot_tag) at (13.9, 1.70) {\textbf{Z\_init} + Lead-Gated\\\textbf{72-tok MHSA} ($g_{\text{attn}}(k{=}1){=}0$)};
+\node[tealbox, font=\sffamily\scriptsize] (ar_film)    at (13.9, 5.10) {\textbf{FiLM}$(k, \theta)$ Conditioning};
+\node[tealbox, font=\sffamily\scriptsize] (ar_head)    at (19.6, 3.20) {\textbf{$\gamma_{\text{coarse}}, \gamma_{\text{fine}}$}\\\scriptsize + $\log(1+tp)$};
+
+\draw[flow] (ar_e1) -- (ar_e2);
+\draw[flow] (ar_e2) -- (ar_b);
+\draw[flow] (ar_b)  -- (ar_d2);
+\draw[flow] (ar_d2) -- (ar_d1);
+\draw[flow] (ar_d1) -- (ar_head);
+\draw[flow] (ar_bot_tag.north) -- (ar_b.south);
+\draw[flow, tealedge] (ar_film.south) -- (ar_b.north);
+
+\draw[skip] (ar_e1.north) -- ++(0, 0.45) -| (ar_d1.north);
+\draw[skip] (ar_e2.north) -- ++(0, 0.22) -| (ar_d2.north);
+
+% AR Feedback Loop routed cleanly below ar_bot_tag
+\draw[flow, tealedge, rounded corners=5pt] (ar_head.south) -- ++(0, -2.0) -| node[pos=0.25, tlabel] {\textbf{AR Loop} ($t = 1..\text{steps}$)} (ar_e1.south);
+
+\begin{scope}[on background layer]
+  \node[grp, draw=tealedge, fill=tealfill!30, fit=(ar_e1)(ar_d1)(ar_film)(ar_bot_tag)(ar_head), inner xsep=14pt, inner ysep=18pt] (ar_grp) {};
+\end{scope}
+\node[font=\sffamily\small\bfseries, text=tealedge, anchor=south west] at ($(ar_grp.north west)+(0.15,0.10)$) {Autoregressive Path: $0.5\cdot\text{V1-AR} + 0.5\cdot\text{V3-AR}$};
+
+% =========================================================================
+% COLUMN 2 (BOTTOM): 1-SHOT MULTI-HORIZON PATH (DIRECTREGIMENET V3)
+% =========================================================================
+\node[unetTall, draw=indigoedge, fill=indigofill] (dr_e1) at (10.5, -2.9) {32$\times$36\\64};
+\node[unetMed,  draw=indigoedge, fill=indigofill] (dr_e2) at (12.1, -2.9) {16$\times$18\\96};
+\node[unetBot,  draw=indigoedge, fill=indigofill] (dr_b)  at (13.9, -2.9) {8$\times$9\\128};
+\node[unetMed,  draw=indigoedge, fill=indigofill] (dr_d2) at (15.7, -2.9) {16$\times$18\\96};
+\node[unetTall, draw=indigoedge, fill=indigofill] (dr_d1) at (17.3, -2.9) {32$\times$36\\64};
+
+\node[indigobox, font=\sffamily\scriptsize] (dr_bot_tag) at (13.9, -4.35) {\textbf{72-tok MHSA} (Global Regime)};
+\node[indigobox, font=\sffamily\scriptsize] (dr_head)    at (19.6, -2.90) {\textbf{10-Day Head}\\\scriptsize $[60, 32, 36]$\\\scriptsize (0 drift)};
+
+\draw[flow] (dr_e1) -- (dr_e2);
+\draw[flow] (dr_e2) -- (dr_b);
+\draw[flow] (dr_b)  -- (dr_d2);
+\draw[flow] (dr_d2) -- (dr_d1);
+\draw[flow] (dr_d1) -- (dr_head);
+\draw[flow] (dr_bot_tag.north) -- (dr_b.south);
+
+\draw[skip] (dr_e1.north) -- ++(0, 0.45) -| (dr_d1.north);
+\draw[skip] (dr_e2.north) -- ++(0, 0.22) -| (dr_d2.north);
+
+\begin{scope}[on background layer]
+  \node[grp, draw=indigoedge, fill=indigofill!30, fit=(dr_e1)(dr_d1)(dr_bot_tag)(dr_head), inner xsep=14pt, inner ysep=16pt] (dr_grp) {};
+\end{scope}
+\node[font=\sffamily\small\bfseries, text=indigoedge, anchor=south west] at ($(dr_grp.north west)+(0.15,0.10)$) {1-Shot Multi-Horizon Path: DirectRegimeNetV3};
+
+% Connectors from Col 1 -> Col 2 (spacious horizontal entry)
+\draw[flow] (clim.east) -- ++(0.9, 0) |- (ar_e1.west);
+\draw[flow] (phys.east) -- ++(0.9, 0) |- node[pos=0.66, above, tlabel] {$[45/49, 32, 36]$} (ar_e1.west);
+\draw[flow] (phys.east) -- ++(0.9, 0) |- node[pos=0.66, below, tlabel] {$[49, 32, 36]$} (dr_e1.west);
+
+% =========================================================================
+% COLUMN 3: SCALE-SEPARATED SPECTRAL FUSION
+% =========================================================================
+\node[emeraldbox, minimum width=84pt] (avgpool)    at (23.3, 3.20) {\textbf{AvgPool 4$\times$4}\\\scriptsize Scale Split};
+\node[emeraldbox, minimum width=84pt] (ar_fine)    at (25.8, 4.45) {\textbf{AR\_fine}\\\scriptsize 100\% Kept};
+\node[emeraldbox, minimum width=96pt] (coarse_mix) at (25.8, 0.35) {\textbf{Coarse Blend } $\beta[k,c]$\\\scriptsize $(1{-}\beta)\,\text{AR}_c + \beta\,\text{Dir}_c$\\\scriptsize (Day-1: $\beta_0 = 0$)};
+\node[emeraldbox, minimum width=84pt] (recombine)  at (28.5, 2.30) {\textbf{Spectral Sum}\\\scriptsize $\text{Fine} + \text{Coarse}$};
+
+\draw[flow] (ar_head.east) -- node[above, tlabel] {$X_{\text{AR}}$} (avgpool.west);
+\draw[flow] (avgpool.north) |- (ar_fine.west);
+\draw[flow] (avgpool.south) |- (coarse_mix.west);
+\draw[flow] (dr_head.east) -| node[pos=0.32, below, tlabel] {$X_{\text{Direct}}\;[\text{steps}, 6, 32, 36]$} (coarse_mix.south);
+\draw[flow] (ar_fine.east) -| (recombine.north);
+\draw[flow] (coarse_mix.east) -| (recombine.south);
+
+\begin{scope}[on background layer]
+  \node[grp, draw=emeraldedge, fill=emeraldfill!26, fit=(avgpool)(ar_fine)(coarse_mix)(recombine), inner sep=14pt] (fus_grp) {};
+\end{scope}
+\node[font=\sffamily\small\bfseries, text=emeraldedge, anchor=south west] at ($(fus_grp.north west)+(0.15,0.10)$) {Scale-Separated Spectral Fusion};
+
+% =========================================================================
+% COLUMN 4: HARD GUARDRAILS & FINAL OUTPUT
+% =========================================================================
+\node[emeraldbox, minimum width=120pt] (guard) at (33.0, 2.30) {\textbf{Hard Physics Guardrails}\\\scriptsize $tp \ge 0,\; tcwv \ge 0.15$\\\scriptsize $t2m \in [233.15, 333.15]\,\text{K}$};
+\node[slatebox, minimum width=112pt]   (out)   at (33.0, -0.30) {\textbf{rollout}\\\scriptsize $[\text{steps}, 6, 32, 36]$};
+
+\draw[flow] (recombine.east) -- (guard.west);
+\draw[flow] (guard.south) -- (out.north);
+
+% Clean Title
+\node[anchor=north west, font=\sffamily\bfseries\large, text=inkdark] at (-3.1, 6.75)
+  {V1+V3 QuadBlend — Climate Digital Twin Architecture};
+
+\end{tikzpicture}
+\end{document}
